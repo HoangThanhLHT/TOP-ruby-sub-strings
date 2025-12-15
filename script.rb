@@ -1,12 +1,6 @@
-def remove_special_characters(word)
-  word.each_char.map do |char|
-    if ("a".."z").to_a.include?(char) then char end
-  end.join("")
-end
-
 def substrings(words, dictionary)
   result = Hash.new()
-  word = remove_special_characters(words.downcase)
+  word = words.downcase
   word.each_char.with_index do |_char, index|
     sub_word_length = 1
     until sub_word_length > word[index..-1].length
@@ -19,3 +13,7 @@ def substrings(words, dictionary)
   end
   result
 end
+
+dictionary = ["below","down","go","going","horn","how","howdy","it","i","low","own","part","partner","sit"]
+p substrings("below", dictionary)
+p substrings("Howdy partner, sit down! How's it going?", dictionary)
